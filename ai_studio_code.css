@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    margin: 0;
+}
+
+/* Main App Layout & Header */
+.main-header {
+    background-color: #ffffff;
+    padding: 20px 40px;
+    border-bottom: 1px solid #dee2e6;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+    background-color: rgba(255, 255, 255, 0.85);
+}
+
+.main-header h1 {
+    font-size: 28px;
+    color: #1a1a1a;
+    margin: 0 0 15px 0;
+}
+
+.tabs {
+    display: inline-flex;
+    background-color: #e9ecef;
+    border-radius: 99px;
+    padding: 5px;
+}
+
+.tab-link {
+    padding: 8px 20px;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    font-weight: 500;
+    border-radius: 99px;
+    transition: all 0.2s ease-in-out;
+}
+
+.tab-link.active {
+    background-color: #ffffff;
+    color: #007bff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.container {
+    padding: 30px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.content-panel.hidden {
+    display: none;
+}
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #666;
+}
+
+/* Styles specific to URL Builder */
+#url-builder-content {
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+#url-builder-content h2 {
+    font-size: 18px;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-weight: 500; margin-bottom: 8px; }
+.rec { font-weight: 400; color: #888; font-size: 13px; }
+input[type="text"], input[type="url"], textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+input:focus, textarea:focus { outline: none; border-color: #007bff; box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15); }
+.input-with-button { display: flex; gap: 10px; }
+.checkbox-group label { display: flex; align-items: center; gap: 10px; font-weight: 400; }
+.result-group textarea { min-height: 120px; background-color: #e9ecef; color: #495057; font-family: monospace; font-size: 14px; resize: vertical; }
+
+.copy-button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+.copy-button:hover { background-color: #0056b3; }
+.copy-button:active { transform: scale(0.98); }
+.copy-button.copied { background-color: #28a745; }

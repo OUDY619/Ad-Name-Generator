@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Marketing Suite</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- This script loads Tailwind CSS, which styles the Ad Name Generator -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>Meta Marketing Suite</h1>
+        <nav class="tabs">
+            <button class="tab-link active" data-tab="url-builder">URL Builder</button>
+            <button class="tab-link" data-tab="name-generator">Ad Name Generator</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- ================================== -->
+        <!-- ====== URL BUILDER CONTENT ======= -->
+        <!-- ================================== -->
+        <div id="url-builder-content" class="content-panel">
+            <p class="subtitle">Create trackable URLs for your campaigns with recommended settings.</p>
+
+            <div class="form-group">
+                <label for="baseUrl">1. Enter Your Website URL</label>
+                <input type="url" id="baseUrl" placeholder="https://www.yourwebsite.com/landing-page" required>
+            </div>
+
+            <h2>2. Configure UTM Parameters</h2>
+            <div class="form-group">
+                <label for="utmSource">utm_source <span class="rec">(Recommended: facebook)</span></label>
+                <input type="text" id="utmSource" value="facebook">
+            </div>
+
+            <div class="form-group">
+                <label for="utmMedium">utm_medium <span class="rec">(Recommended: cpc or paid_social)</span></label>
+                <input type="text" id="utmMedium" value="cpc">
+            </div>
+
+            <div class="form-group dynamic-group">
+                <label for="utmCampaign">utm_campaign <span class="rec">(Use dynamic value)</span></label>
+                <div class="input-with-button">
+                    <input type="text" id="utmCampaign" value="{{campaign.name}}">
+                </div>
+            </div>
+
+            <div class="form-group dynamic-group">
+                <label for="utmContent">utm_content <span class="rec">(Use dynamic value)</span></label>
+                <div class="input-with-button">
+                    <input type="text" id="utmContent" value="{{ad.name}}">
+                </div>
+            </div>
+            
+            <div class="form-group dynamic-group">
+                <label for="utmTerm">utm_term <span class="rec">(Optional, for audience)</span></label>
+                <div class="input-with-button">
+                    <input type="text" id="utmTerm" value="{{adset.name}}">
+                </div>
+            </div>
+
+            <h2>3. Add Meta Dynamic Parameters</h2>
+            <div class="checkbox-group">
+                <label><input type="checkbox" id="addPlacement" checked> Add <code>placement={{placement}}</code></label>
+                <label><input type="checkbox" id="addAdId" checked> Add <code>ad_id={{ad.id}}</code></label>
+            </div>
+            
+            <div class="form-group result-group">
+                <h2>4. Your Complete URL for Meta Ads</h2>
+                <textarea id="finalUrl" readonly placeholder="Your generated URL will appear here..."></textarea>
+                <button id="copyUrlButton" class="copy-button">Copy URL</button>
+            </div>
+        </div>
+
+        <!-- ================================== -->
+        <!-- ==== AD NAME GENERATOR CONTENT === -->
+        <!-- ================================== -->
+        <div id="name-generator-content" class="content-panel hidden">
+            <!-- This section uses Tailwind CSS classes from the script in the <head> -->
+             <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-6">
+                <section class="space-y-4">
+                    <div class="bg-white rounded-3xl shadow-sm border p-4 sm:p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg font-semibold">Campaign Details</h2>
+                            <button id="nameGenReset" class="px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-sm">Reset</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div><label class="block text-sm font-medium text-gray-700">Platform</label><select id="ngPlatform" class="w-full rounded-xl border px-3 py-2"><option>Meta</option><option>TikTok</option><option>Google</option><option>Snap</option></select></div>
+                            <div><label class="block text-sm font-medium text-gray-700">Delimiter</label><input id="ngDelimiter" value=" | " class="w-full rounded-xl border px-3 py-2"></div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div><label class="block text-sm font-medium text-gray-700">Brand</label><select id="ngBrand" class="w-full rounded-xl border px-3 py-2"><option>Inaturel</option><option>Vibris</option></select></div>
+                            <div><label class="block text-sm font-medium text-gray-700">Offer / Product</label><input id="ngOffer" placeholder="Stick Solaire SPF50" class="w-full rounded-xl border px-3 py-2"></div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div><label class="block text-sm font-medium text-gray-700">Objective</label><select id="ngObjective" class="w-full rounded-xl border px-3 py-2"><option>Conversion</option><option>Awareness</option><option>Traffic</option><option>Engagement</option><option>Leads</option><option>Sales</option><option>App Installs</option></select></div>
+                            <div><label class="block text-sm font-medium text-gray-700">Funnel Stage</label><select id="ngFunnel" class="w-full rounded-xl border px-3 py-2"><option>BOF</option><option>TOF</option><option>MOF</option></select></div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div><label class="block text-sm font-medium text-gray-700">Audience</label><input id="ngAudience" value="Broad" placeholder="LAL 1% / RT 30D" class="w-full rounded-xl border px-3 py-2"></div>
+                            <div><label class="block text-sm font-medium text-gray-700">Geo</label><input id="ngGeo" value="MA" placeholder="MENA / FR-IDF" class="w-full rounded-xl border px-3 py-2"></div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div><label class="block text-sm font-medium text-gray-700">Placement</label><input id="ngPlacement" value="IG+FB Feed" placeholder="Reels / Stories" class="w-full rounded-xl border px-3 py-2"></div>
+                            <div><label class="block text-sm font-medium text-gray-700">Language</label><select id="ngLang" class="w-full rounded-xl border px-3 py-2"><option>EN</option><option>FR</option><option>AR</option></select></div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div><label class="block text-sm font-medium text-gray-700">Month Tag (YYYY-MM)</label><input id="ngMonthTag" placeholder="2025-09" class="w-full rounded-xl border px-3 py-2"></div>
+                            <div><label class="block text-sm font-medium text-gray-700">Version</label><input id="ngVersion" value="V1" placeholder="V2" class="w-full rounded-xl border px-3 py-2"></div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div><label class="block text-sm font-medium text-gray-700">Creative Type</label><input id="ngCreativeType" value="UGC Video" placeholder="Static / Carousel" class="w-full rounded-xl border px-3 py-2"></div>
+                            <div><label class="block text-sm font-medium text-gray-700">Angle / Hook</label><input id="ngAngle" value="Problem-Solution" placeholder="Social Proof" class="w-full rounded-xl border px-3 py-2"></div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div><label class="block text-sm font-medium text-gray-700">Format</label><input id="ngFormat" value="15s" placeholder="1080x1350" class="w-full rounded-xl border px-3 py-2"></div>
+                            <div><label class="block text-sm font-medium text-gray-700">A/B Tag</label><input id="ngAbTag" value="A" placeholder="B / C" class="w-full rounded-xl border px-3 py-2"></div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div><label class="block text-sm font-medium text-gray-700"># of Ads to Generate</label><input id="ngCountAds" type="number" min="1" max="20" value="1" class="w-full rounded-xl border px-3 py-2"></div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="space-y-4">
+                    <div class="bg-white rounded-3xl shadow-sm border p-4 sm:p-6 space-y-4">
+                        <div class="flex items-start justify-between gap-4">
+                            <h2 class="text-lg font-semibold">Generated Names</h2>
+                            <div class="flex gap-2">
+                                <button id="copyNamesButton" class="px-3 py-1.5 rounded-xl bg-gray-900 text-white text-sm">Copy All</button>
+                                <button id="downloadCsvButton" class="px-3 py-1.5 rounded-xl bg-gray-100 text-sm">Download CSV</button>
+                            </div>
+                        </div>
+                        <div id="name-output-container" class="space-y-3">
+                            <!-- Generated names will be injected here -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
